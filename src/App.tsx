@@ -1,5 +1,6 @@
 import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
 import RoomBookingPage from './booking/RoomBookingPage'
+import FindATimePage from './planner/FindATimePage'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/booking" element={<RoomBookingPage />} />
+          <Route path="/find-a-time" element={<FindATimePage />} />
           <Route path="*" element={<Navigate to="/booking" replace />} />
         </Routes>
       </main>
