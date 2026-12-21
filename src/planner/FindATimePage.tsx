@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { bookForGroup, PEOPLE } from '../api/mockApi'
 import { formatTime, todayLocal } from '../lib/time'
 import { findFreeSlots, type Interval } from './freeSlots'
+import { minRoomsNeeded } from './minRooms'
 import { Timeline } from './Timeline'
 import { useAvailability } from './useAvailability'
 
@@ -19,6 +20,8 @@ export default function FindATimePage() {
     busy: bookings.filter((b) => b.attendees.includes(p)).map((b) => ({ start: b.start, end: b.end })),
   })), [people, bookings])
   const allBusy = useMemo(() => rows.flatMap((r) => r.busy), [rows])
+  // Unique bookings (a shared meeting appears once), not per-person rows.
+  const roomsNeeded = useMemo(() => minRoomsNeeded(bookings), [bookings])
   const free = useMemo(() => findFreeSlots(allBusy, duration), [allBusy, duration])
 
   function toggle(p: string) {
@@ -63,6 +66,7 @@ export default function FindATimePage() {
         {status === 'idle' && <p>Choose at least one attendee.</p>}
         {status === 'loading' && <p role="status">Loading availability…</p>}
         {status === 'error' && <p role="alert" className="error">Could not load availability. <button onClick={reload}>Retry</button></p>}
+        {status === 'ready' && <p>Rooms needed if no bookings share a room: <strong>{roomsNeeded}</strong></p>}
         {status === 'ready' && <Timeline rows={rows} free={free} onPick={book} />}
       </section>
     </div>
