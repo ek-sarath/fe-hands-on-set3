@@ -87,6 +87,9 @@ export async function bookForGroup(input: Omit<NewBooking, 'roomId'>): Promise<B
     bookings.push({ ...input, id: `b${nextId++}`, roomId: 'external', title: 'Booked elsewhere', attendees: [input.attendees[0]] })
     throw new ApiError('Conflict: someone booked this time meanwhile.')
   }
+  const busyPerson = input.attendees.find((p) => bookings.some(
+    (b) => b.date === input.date && b.attendees.includes(p) && overlaps(b.start, b.end, input.start, input.end)))
+  if (busyPerson) throw new ApiError(`Conflict: ${busyPerson} is already booked at that time.`)
   const room = [...rooms]
     .sort((a, b) => a.capacity - b.capacity)
     .find((r) => r.capacity >= input.attendees.length &&

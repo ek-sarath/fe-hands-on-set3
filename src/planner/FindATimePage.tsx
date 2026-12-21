@@ -12,7 +12,7 @@ export default function FindATimePage() {
   const [people, setPeople] = useState<string[]>(PEOPLE.slice(0, 2))
   const [message, setMessage] = useState<{ kind: 'ok' | 'error'; text: string } | null>(null)
   const [booking, setBooking] = useState(false)
-  const { status, bookings, reload } = useAvailability(people, date)
+  const { status, bookings, reload, refresh } = useAvailability(people, date)
 
   // Memoised so changing D only reruns the cheap slot pass, not regrouping.
   const rows = useMemo(() => people.map((p) => ({
@@ -40,7 +40,7 @@ export default function FindATimePage() {
       setMessage({ kind: 'error', text: `${err instanceof Error ? err.message : 'Booking failed.'} Free slots were recalculated.` })
     } finally {
       setBooking(false)
-      reload()
+      refresh()
     }
   }
 
