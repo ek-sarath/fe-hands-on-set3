@@ -37,5 +37,6 @@ export function useAvailability(people: string[], date: string) {
     return () => { stop(); document.removeEventListener('visibilitychange', onVisibility); latest.current++ }
   }, [load])
 
-  return { ...state, reload: () => load() }
+  // reload shows the loading state; refresh updates quietly and keeps the timeline (and focus) on screen.
+  return { ...state, reload: () => load(), refresh: () => load(true) }
 }
