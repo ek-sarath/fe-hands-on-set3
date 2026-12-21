@@ -1,0 +1,16 @@
+# fe-hands-on-set3 — Meeting room booking
+
+| # | Question | PR link |
+|---|---|---|
+| 1 | Room Booking | |
+| 2 | Find a Time | |
+
+## Run
+
+```bash
+npm ci
+npm run dev      # app at http://localhost:5173
+npm test -- --run
+npm run lint
+npm run build
+```
