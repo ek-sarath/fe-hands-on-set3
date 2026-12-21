@@ -29,3 +29,18 @@ label { display: flex; flex-direction: column; gap: 4px; font-size: 0.875rem; co
 .chips { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 4px; margin: 0; }
 .chips li { background: var(--accent-soft); border-radius: 99px; padding: 2px 4px 2px 10px; font-size: 0.875rem; }
 .chips button { border: none; background: none; padding: 0 6px; }
+.people { display: flex; flex-wrap: wrap; gap: calc(var(--space) * 2); border: 1px solid var(--border); border-radius: var(--radius); margin: calc(var(--space) * 2) 0; }
+.check { flex-direction: row; align-items: center; color: var(--text); }
+.ok { color: var(--ok); }
+.timeline { display: flex; flex-direction: column; gap: 6px; }
+.tl-row { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: var(--space); }
+.tl-name { font-size: 0.8rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; }
+.tl-track { position: relative; height: 24px; background: var(--bg); border-radius: var(--radius); }
+.tl-hours .tl-track { background: none; height: 16px; font-size: 0.7rem; color: var(--muted); }
+.tl-hours .tl-track span { position: absolute; transform: translateX(-50%); }
+.tl-busy, .tl-free { position: absolute; top: 0; bottom: 0; border-radius: 3px; }
+.tl-busy { background: var(--muted); opacity: 0.55; }
+.tl-free-row .tl-track { height: 32px; }
+.tl-free { background: var(--ok-soft); border: 1px solid var(--ok); cursor: pointer; }
+.tl-free.active { background: var(--ok); }
+.slot-list { font-size: 0.85rem; color: var(--muted); }
