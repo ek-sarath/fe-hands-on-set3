@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { cancelBooking, getBookings, getRooms } from '../api/mockApi'
 import type { Booking, Room } from '../api/types'
@@ -15,6 +15,7 @@ export default function RoomBookingPage() {
   const [bookings, setBookings] = useState<Booking[]>([])
   const [status, setStatus] = useState<Status>('loading')
   const [cancelError, setCancelError] = useState('')
+  const headingRef = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => { getRooms().then(setRooms).catch(() => setStatus('error')) }, [])
 
@@ -39,11 +40,13 @@ export default function RoomBookingPage() {
     if (!window.confirm(`Cancel "${b.title}" at ${formatTime(b.start)}?`)) return
     setCancelError('')
     setBookings((list) => list.filter((x) => x.id !== b.id)) // optimistic
+    headingRef.current?.focus() // the focused Cancel button is gone; keep focus in the schedule
     try {
       await cancelBooking(b.id)
     } catch (err) {
       setBookings((list) => [...list, b].sort((x, y) => x.start - y.start))
       setCancelError(err instanceof Error ? err.message : 'Cancel failed.')
+      headingRef.current?.focus()
     }
   }
 
@@ -62,7 +65,7 @@ export default function RoomBookingPage() {
       </div>
       <div className="booking-layout">
         <section aria-labelledby="schedule-heading">
-          <h2 id="schedule-heading">Schedule 09:00–18:00</h2>
+          <h2 id="schedule-heading" ref={headingRef} tabIndex={-1}>Schedule 09:00–18:00</h2>
           {cancelError && <p role="alert" className="error">{cancelError}</p>}
           {status === 'loading' && <p role="status">Loading bookings…</p>}
           {status === 'error' && <p role="alert" className="error">Could not load bookings. <button onClick={load}>Retry</button></p>}

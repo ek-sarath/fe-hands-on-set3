@@ -34,7 +34,10 @@ export function BookingForm({ roomId, date, existing, onCreated }: Props) {
   async function submit(e: FormEvent) {
     e.preventDefault()
     if (saving) return // guard double submit
-    const draft = { title: title.trim(), start: toMinutes(start), end: toMinutes(end), attendees }
+    // An email typed but not yet added still counts, so it is never dropped silently.
+    const pending = emailInput.trim().toLowerCase()
+    const allAttendees = pending ? [...attendees, pending] : attendees
+    const draft = { title: title.trim(), start: toMinutes(start), end: toMinutes(end), attendees: allAttendees }
     const found = validateBooking(draft, existing)
     setErrors(found)
     setApiError('')
@@ -45,6 +48,7 @@ export function BookingForm({ roomId, date, existing, onCreated }: Props) {
       onCreated(created)
       setTitle('')
       setAttendees([])
+      setEmailInput('')
     } catch (err) {
       // Keep what the user typed; show why.
       setApiError(err instanceof Error ? err.message : 'Booking failed.')
