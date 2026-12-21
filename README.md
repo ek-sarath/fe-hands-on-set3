@@ -2,7 +2,7 @@
 
 | # | Question | PR link |
 |---|---|---|
-| 1 | Room Booking | |
+| 1 | Room Booking (`/booking`) | [#1](https://github.com/ek-sarath/fe-hands-on-set3/pull/1) |
 | 2 | Find a Time | |
 
 ## Run

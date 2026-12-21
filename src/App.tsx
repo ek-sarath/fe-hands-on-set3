@@ -1,4 +1,5 @@
-import { NavLink, Route, Routes } from 'react-router-dom'
+import { NavLink, Navigate, Route, Routes } from 'react-router-dom'
+import RoomBookingPage from './booking/RoomBookingPage'
 
 export default function App() {
   return (
@@ -12,7 +13,8 @@ export default function App() {
       </header>
       <main>
         <Routes>
-          <Route path="*" element={<p>Pick a page above.</p>} />
+          <Route path="/booking" element={<RoomBookingPage />} />
+          <Route path="*" element={<Navigate to="/booking" replace />} />
         </Routes>
       </main>
     </div>
